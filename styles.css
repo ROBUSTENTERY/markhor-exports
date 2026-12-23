@@ -218,9 +218,10 @@ a { color: inherit; text-decoration: none; }
 .contact-form textarea { padding:14px;resize:vertical;min-height:120px; }
 .contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus { border-color:var(--blue);box-shadow:0 0 0 3px rgba(14,98,201,.08); }
 .contact-form .button { width:190px;grid-column:1/-1; }
+.email-fallback-button { justify-self:start;border:0;background:transparent;padding:0;color:var(--blue);font:700 14px "DM Sans",sans-serif;cursor:pointer;text-align:left; }
+.email-fallback-button:hover { text-decoration:underline; }
 .form-note { grid-column:1/-1;margin:-8px 0 0;font-size:12px;color:#69758a;line-height:1.5; }
 .form-status { margin:0; }
-.form-fallback a { color:var(--blue);font-weight:700;text-decoration:underline; }
 .contact-form .button:disabled { cursor:wait;opacity:.7; }
 
 footer { background: var(--navy-deep); color:#aeb9cc; padding:58px 0 24px; }
@@ -271,7 +272,7 @@ footer { background: var(--navy-deep); color:#aeb9cc; padding:58px 0 24px; }
   .about-panel strong { font-size:34px; }
   .company-note { flex-direction:column;gap:8px; }
   .contact-form { grid-template-columns:1fr; }
-  .contact-form label:nth-child(3),.contact-form label:nth-child(4),.contact-form .button,.form-note { grid-column:auto; }
+  .contact-form label:nth-child(3),.contact-form label:nth-child(4),.contact-form .button,.email-fallback-button,.form-note { grid-column:auto; }
   .footer-grid { grid-template-columns:1fr;gap:28px; }
   .footer-links { justify-content:flex-start; }
   .footer-bottom { flex-direction:column;gap:6px; }

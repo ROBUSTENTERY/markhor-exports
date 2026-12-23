@@ -15,14 +15,31 @@ mainNav.querySelectorAll("a").forEach((link) => {
 
 const contactForm = document.querySelector(".contact-form");
 const formStatus = document.querySelector(".form-status");
-const formFallback = document.querySelector(".form-fallback");
 const submitButton = contactForm.querySelector('button[type="submit"]');
+const emailFallbackButton = document.querySelector(".email-fallback-button");
+
+emailFallbackButton.addEventListener("click", () => {
+  if (!contactForm.reportValidity()) return;
+
+  const fields = new FormData(contactForm);
+  const subject = "Website enquiry for Markhor Exports";
+  const body = [
+    `Name: ${fields.get("name")}`,
+    `Email: ${fields.get("_replyto")}`,
+    `Service: ${fields.get("service")}`,
+    "",
+    String(fields.get("message")),
+  ].join("\n");
+  const mailto = `mailto:xlookup999@gmail.com?${new URLSearchParams({ subject, body })}`;
+
+  formStatus.textContent = "Opening your email app. Press Send there to deliver your enquiry.";
+  window.location.href = mailto;
+});
 
 contactForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   submitButton.disabled = true;
   formStatus.textContent = "Sending your enquiry…";
-  formFallback.hidden = true;
 
   try {
     const response = await fetch(contactForm.action, {
@@ -43,8 +60,7 @@ contactForm.addEventListener("submit", async (event) => {
     formStatus.textContent = "Thanks—your enquiry was sent.";
   } catch (error) {
     console.error("Contact form submission failed:", error);
-    formStatus.textContent = "We couldn’t send your enquiry. Please try again or email us directly.";
-    formFallback.hidden = false;
+    formStatus.textContent = "The online form couldn’t send your enquiry. Use the email-app option below instead.";
   } finally {
     submitButton.disabled = false;
   }
